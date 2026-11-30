@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umme Roman — IT Student | Python & Web Design</title>
+<style>
+:root{--bg:#0a0a0f;--card:#13131c;--ink:#f4f2f7;--mute:#9b97a8;--acc:#ff5fa2;--acc2:#2a1522;--line:#23222e;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;background:rgba(10,10,15,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1000px;margin:auto;padding:14px 22px;display:flex;gap:20px;align-items:center;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto;letter-spacing:2px;font-size:14px;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--mute);font-size:13px;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:90px 22px 50px}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 50% at 20% 30%,#7a1f55 0%,transparent 60%),radial-gradient(50% 50% at 80% 70%,#2b2f8f 0%,transparent 60%),#0a0a0f;background-size:140% 140%;animation:drift 14s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,15,.2),var(--bg))}
+@keyframes drift{from{background-position:0 0}to{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}}
+.hero .in{position:relative;max-width:1000px;margin:auto;width:100%}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:5px 14px;border-radius:99px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(46px,11vw,110px);line-height:1;margin:18px 0 16px;font-weight:800;letter-spacing:-2px}
+.lead{color:#cfcad9;font-size:19px;max-width:600px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.btn{background:var(--acc);color:#12060c;border:0;padding:13px 24px;border-radius:99px;font:700 15px system-ui;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid #4a4658}
+#msg{font-size:14px;color:var(--mute);margin:6px 0 0}
+main{max-width:1000px;margin:auto;padding:0 22px 40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:-10px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card small{color:var(--mute);display:block;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+section{padding:50px 0 6px}
+h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin:0 0 20px}
+h3{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid #4a4658;padding:8px 18px;border-radius:99px;font-size:14px}
+.mute{color:var(--mute)}
+.about{font-size:20px;max-width:760px;color:#e4e0ec}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px;color:var(--mute);font-size:14px}
+nav .in{overflow:visible}
+#mb{background:none;border:1px solid #4a4658;border-radius:10px;width:44px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+#mb span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
+#pop{position:fixed;inset:0;z-index:20;background:rgba(10,10,15,.94);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#pop.open{opacity:1;visibility:visible}
+#pop .links{display:flex;flex-direction:column;gap:6px;text-align:center;transform:translateY(14px);transition:transform .25s}
+#pop.open .links{transform:none}
+#pop .links a{color:var(--ink);text-decoration:none;font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-1px;padding:6px 20px}
+#pop .links a:hover{color:var(--acc)}
+#mx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:22px;background:none;border:1px solid #4a4658;color:var(--ink);width:44px;height:40px;border-radius:10px;font-size:28px;line-height:1;cursor:pointer}
+#cvm{position:fixed;inset:0;z-index:30;background:rgba(10,10,15,.92);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#cvm.open{display:flex}
+#cvm .bar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px}
+#cvm .bar button{background:var(--acc);color:#12060c;border:0;border-radius:99px;padding:9px 18px;font:700 14px system-ui;cursor:pointer}
+#cvm .bar button.x{background:transparent;color:var(--ink);border:1px solid #4a4658}
+#cvf{flex:1;width:100%;max-width:820px;margin:0 auto;border:0;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<div id="cvm" aria-hidden="true"><div class="bar"><button id="cvp">Print / Save PDF</button><button class="x" id="cvx">Close</button></div><iframe id="cvf" title="CV"></iframe></div>
+<nav><div class="in"><b>Umme Roman</b><button id="mb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
+<div id="pop" aria-hidden="true"><button id="mx" aria-label="Close menu">&times;</button><div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#work">What I do</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div>
+<div class="hero" id="home"><div class="bg"></div><div class="in">
+<span class="tag">IT · Python · Web Design</span>
+<h1>Umme Roman</h1>
+<p class="lead">Information Technology student at The Women University Multan. I work with Python and web design, and I like building clean, useful things.</p>
+<div class="btns">
+<button class="btn" id="dl">Download CV</button>
+<button class="btn alt" id="vw">View CV</button>
+<a class="btn alt" href="#contact">Contact me</a>
+</div>
+<p id="msg"></p>
+</div></div>
+<main>
+<div class="facts">
+<div class="card"><small>Studying</small><b>Information Technology</b></div>
+<div class="card"><small>University</small><b>The Women University Multan</b></div>
+<div class="card"><small>Graduation</small><b>2027 (7th semester)</b></div>
+<div class="card"><small>Based in</small><b>Multan, Pakistan</b></div>
+</div>
+
+<section id="about"><h2>About</h2>
+<p class="about">I am Umme Roman, a 7th-semester Information Technology student in Multan, graduating in 2027. I enjoy programming and web design, and I am looking for opportunities to grow in the IT field.</p></section>
+
+<section id="work"><h2>What I do</h2>
+<div class="grid">
+<div class="card"><h3>Python</h3><p class="mute">Writing programs and solving problems with Python.</p></div>
+<div class="card"><h3>Web design</h3><p class="mute">Designing simple, good-looking web pages.</p></div>
+<div class="card"><h3>Information Technology</h3><p class="mute">Studying IT fundamentals at university.</p></div>
+<div class="card"><h3>Communication</h3><p class="mute">Comfortable in English and Urdu.</p></div>
+</div></section>
+
+<section id="education"><h2>Education</h2>
+<div class="grid">
+<div class="card"><small class="mute">Expected 2027</small><h3>BS Information Technology</h3><p class="mute" style="margin:0">The Women University Multan</p></div>
+<div class="card"><small class="mute">Previous school</small><h3>The Galaxy School and College</h3></div>
+</div></section>
+
+<section id="skills"><h2>Skills</h2>
+<div class="chips"><span>Python</span><span>Web design</span><span>English</span><span>Urdu</span></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<div class="card">
+<p style="margin:0 0 6px"><b>Email:</b> <a href="mailto:ummeroman5683@gmail.com">ummeroman5683@gmail.com</a></p>
+<p style="margin:0 0 6px"><b>Phone:</b> <a href="tel:03046133398">03046133398</a></p>
+<p style="margin:0"><b>Location:</b> Multan, Pakistan</p>
+</div></section>
+</main>
+<footer>© Umme Roman · Multan</footer>
+
+<script>
+var cv='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Umme Roman — CV</title><style>body{font:14px/1.6 Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 24px;color:#222}h1{margin:0;font-size:30px;color:#8a2f5f}h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:#8a2f5f;border-bottom:1.5px solid #8a2f5f;padding-bottom:3px;margin:22px 0 8px}p{margin:4px 0}.s{color:#555}@media print{body{margin:0}}</style></head><body>'+
+'<h1>Umme Roman</h1><p class="s">IT Student · Python & Web Design</p>'+
+'<p class="s">Multan, Pakistan · 03046133398 · ummeroman5683@gmail.com</p>'+
+'<h2>Profile</h2><p>7th-semester Information Technology student skilled in Python and web design, with English and Urdu communication.</p>'+
+'<h2>Education</h2><p><b>BS Information Technology</b> — The Women University Multan (expected 2027)</p><p><b>Previous school</b> — The Galaxy School and College</p>'+
+'<h2>Skills</h2><p>Python · Web design · English · Urdu</p>'+
+'</body></html>';
+var pop=document.getElementById('pop'),mb=document.getElementById('mb');
+function tog(o){pop.classList.toggle('open',o);pop.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o)}
+mb.addEventListener('click',function(){tog(true)});
+document.getElementById('mx').addEventListener('click',function(){tog(false)});
+pop.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tog(false)});
+var msg=document.getElementById('msg');
+var cvm=document.getElementById('cvm'),cvf=document.getElementById('cvf');
+document.getElementById('vw').addEventListener('click',function(){cvf.srcdoc=cv;cvm.classList.add('open');cvm.setAttribute('aria-hidden','false')});
+document.getElementById('cvx').addEventListener('click',function(){cvm.classList.remove('open');cvm.setAttribute('aria-hidden','true')});
+document.getElementById('cvp').addEventListener('click',function(){try{cvf.contentWindow.focus();cvf.contentWindow.print()}catch(e){msg.textContent='Use Download CV, then print the file.'}});
+document.getElementById('dl').addEventListener('click',function(){
+  try{
+    var b=new Blob([cv],{type:'text/html'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='Umme-Roman-CV.html';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    msg.textContent='CV saved. Open it and use Print → Save as PDF for a PDF copy.';
+  }catch(e){msg.textContent='Could not save the CV.'}
+});
+</script>
+</body>
+</html>
